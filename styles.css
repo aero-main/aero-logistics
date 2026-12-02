@@ -1,16 +1,16 @@
 :root {
-  --bg: #050914;
-  --bg-alt: #080f20;
-  --surface: rgba(13, 21, 38, 0.76);
-  --surface-solid: #0d1526;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(34, 211, 238, 0.35);
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
+  --bg: #070d1a;
+  --bg-alt: #0b1326;
+  --surface: rgba(16, 25, 45, 0.84);
+  --surface-solid: #10192d;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(34, 211, 238, 0.42);
+  --text: #f8fafc;
+  --text-muted: #b6c4d8;
   --cyan: #22d3ee;
   --blue: #3b82f6;
-  --indigo: #6366f1;
-  --emerald: #10b981;
+  --indigo: #818cf8;
+  --emerald: #34d399;
   --amber: #f59e0b;
   --radius: 16px;
 }
@@ -25,12 +25,34 @@ html {
 
 body {
   margin: 0;
-  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "SUIT Variable", "SUIT", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.68;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, strong {
+  letter-spacing: -0.025em;
+}
+
+.brand-accent {
+  color: var(--cyan);
+  font-family: "Plus Jakarta Sans", "SUIT Variable", sans-serif;
+  font-weight: 800;
+}
+
+.metric-num,
+.res-total,
+.tier-price strong,
+.tele-kpi strong,
+.case-result strong {
+  font-family: "Plus Jakarta Sans", "SUIT Variable", sans-serif;
 }
 
 a {
@@ -251,7 +273,7 @@ a {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.45;
+  opacity: 0.22;
   pointer-events: none;
 }
 
@@ -538,19 +560,19 @@ a {
 
 /* Sections */
 .section {
-  padding: 84px 0;
+  padding: 72px 0;
 }
 
 .section-alt {
-  background: linear-gradient(180deg, rgba(13, 21, 38, 0.35), rgba(5, 9, 20, 0.45));
-  border-top: 1px solid rgba(148, 163, 184, 0.07);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+  background: linear-gradient(180deg, rgba(14, 23, 42, 0.55), rgba(7, 13, 26, 0.6));
+  border-top: 1px solid rgba(148, 163, 184, 0.09);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
 }
 
 .section-head {
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 44px;
+  max-width: 620px;
+  margin: 0 auto 36px;
 }
 
 .section-eyebrow {
