@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>(주)에어로 AERO | 3PL · 해외물류 · 글로벌 수출 플랫폼</title>
   <meta name="description" content="(주)에어로 - 스마트 3PL 풀필먼트, 해외 항공·해상 물류, 아마존 FBA 및 글로벌 수출 통관 원스톱 솔루션" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="(주)에어로 AERO | 3PL · 해외물류 · 글로벌 수출 플랫폼" />
+  <meta property="og:description" content="카페24·오픈마켓 실시간 연동 3PL 풀필먼트, 해외 항공·해상 물류, 아마존 FBA 및 수출 통관 원스톱 서비스 · 30초 예상 견적 계산" />
+  <meta property="og:url" content="https://aero-main.github.io/aero-logistics/" />
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306b6d4'/%3E%3Cpath d='M5 22c5 4 14 4 21-3' stroke='%23050914' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M7 13c5-6 13-6 19-2' stroke='%23f59e0b' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M27 7L14 16l2.4 5.5 2.7-3.5 4.4 1.8L27 7Z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -303,6 +309,9 @@
               <button type="button" class="btn btn-primary btn-block" id="btnApplyQuoteToContact">
                 이 견적 조건으로 맞춤 상담 신청하기 →
               </button>
+              <button type="button" class="btn btn-outline btn-block" id="btnPrintQuotePdf" style="margin-top:8px">
+                📄 예상 견적서 인쇄 / PDF 저장
+              </button>
               <small class="res-disclaimer">* 실제 정식 견적은 화물 규격·유류할증료·월 약정 물량에 따라 추가 할인 적용됩니다.</small>
             </div>
           </div>
@@ -564,6 +573,20 @@
                 <span>✓ 물류배상책임보험 10억 가입</span>
                 <span>✓ CCTV 24시간 패킹 녹화</span>
               </div>
+
+              <div class="map-box">
+                <iframe
+                  title="(주)에어로 안산 물류센터 위치"
+                  src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EB%B3%84%EB%A7%9D%EB%A1%9C159%EB%B2%88%EA%B8%B8%2012&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <div class="map-actions">
+                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EB%B3%84%EB%A7%9D%EB%A1%9C159%EB%B2%88%EA%B8%B8%2012">네이버 지도</a>
+                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EB%B3%84%EB%A7%9D%EB%A1%9C159%EB%B2%88%EA%B8%B8%2012">카카오맵</a>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnCopyAddress">📋 주소 복사</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -677,6 +700,14 @@
       </div>
       <div class="modal-body" id="adminInquiryList">불러오는 중...</div>
     </div>
+  </div>
+
+  <!-- FLOATING QUICK DOCK -->
+  <div class="quick-dock" aria-label="빠른 상담 메뉴">
+    <a href="tel:010-6680-0340" class="dock-btn dock-call" title="전화 상담: 010-6680-0340">📞<span>전화</span></a>
+    <a href="#calculator" class="dock-btn" title="실시간 예상 견적">⚡<span>견적</span></a>
+    <a href="#contact" class="dock-btn" title="빠른 상담 문의">💬<span>문의</span></a>
+    <a href="#top" class="dock-btn" title="맨 위로">↑<span>TOP</span></a>
   </div>
 
   <div class="toast" id="toast"></div>

@@ -160,6 +160,7 @@ const FAQ_ITEMS = [
 const $ = (id) => document.getElementById(id);
 let currentCalcSvc = "3pl";
 let lastQuoteSummary = "";
+let lastQuoteData = { title: "", leadTime: "", lines: [], total: 0 };
 
 function showToast(msg) {
   const el = $("toast");
@@ -422,7 +423,77 @@ function updateQuoteCalculation() {
     .map(([k, v]) => `<div class="res-line"><span>${k}</span><strong>${v === 0 ? "무료 포함" : v.toLocaleString("ko-KR") + "원"}</strong></div>`)
     .join("");
 
+  lastQuoteData = { title, leadTime, lines, total };
   lastQuoteSummary = `${title} | 예상합계 ${total.toLocaleString("ko-KR")}원 (${lines.map(([k]) => k).join(", ")})`;
+}
+
+function openPrintableQuote() {
+  const cfg = window.SITE_CONFIG || {};
+  const q = lastQuoteData;
+  const vat = Math.round(q.total * 0.1);
+  const grand = q.total + vat;
+  const today = new Date().toLocaleDateString("ko-KR");
+  const rows = q.lines
+    .map(
+      ([label, val], idx) => `
+      <tr>
+        <td style="text-align:center">${idx + 1}</td>
+        <td>${esc(label)}</td>
+        <td style="text-align:right">${val === 0 ? "무료 포함" : val.toLocaleString("ko-KR") + "원"}</td>
+      </tr>`
+    )
+    .join("");
+
+  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(cfg.brandKo || "(주)에어로")} 예상 견적서</title>
+  <style>
+    body{font-family:"Malgun Gothic",sans-serif;color:#111;margin:32px;line-height:1.5}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0f172a;padding-bottom:14px;margin-bottom:20px}
+    h1{margin:0;font-size:26px;letter-spacing:4px}
+    .meta{font-size:13px;color:#334155}
+    .box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:14px 16px;margin-bottom:18px;font-size:13px}
+    table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13.5px}
+    th,td{border:1px solid #cbd5e1;padding:10px 12px}
+    th{background:#0f172a;color:#fff}
+    .sum td{font-weight:700;background:#eff6ff}
+    .foot{font-size:12px;color:#475569;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:12px}
+    @media print{.no-print{display:none}}
+  </style></head><body>
+  <div class="head">
+    <div><h1>물류 예상 견적서</h1><div class="meta">견적일자: ${today} | 구분: ${esc(q.title)}</div></div>
+    <div style="text-align:right"><strong>${esc(cfg.brandKo || "(주)에어로")} (${esc(cfg.brandEn || "AERO")})</strong><div class="meta">${esc(cfg.phone || "")} · ${esc(cfg.email || "")}</div></div>
+  </div>
+  <div class="box">
+    <strong>공급자 정보</strong><br/>
+    ${esc(cfg.bizNumber || "")}<br/>
+    소재지: ${esc(cfg.addressMain || "")}<br/>
+    안내: ${esc(q.leadTime)}
+  </div>
+  <table>
+    <thead><tr><th style="width:52px">No.</th><th>항목 및 산출 기준</th><th style="width:160px">예상 금액 (공급가)</th></tr></thead>
+    <tbody>
+      ${rows}
+      <tr><td colspan="2" style="text-align:right"><strong>공급가액 소계</strong></td><td style="text-align:right"><strong>${q.total.toLocaleString("ko-KR")}원</strong></td></tr>
+      <tr><td colspan="2" style="text-align:right">부가세 (VAT 10% 별도)</td><td style="text-align:right">${vat.toLocaleString("ko-KR")}원</td></tr>
+      <tr class="sum"><td colspan="2" style="text-align:right">예상 합계금액 (VAT 포함)</td><td style="text-align:right">${grand.toLocaleString("ko-KR")}원</td></tr>
+    </tbody>
+  </table>
+  <div class="foot">
+    * 본 문서는 홈페이지 실시간 시뮬레이션 기준 예상 견적서이며, 실제 화물 규격·유류할증료·월 약정 물량에 따라 정식 견적서로 최종 확정됩니다.<br/>
+    * 정식 견적 및 계약 문의: ${esc(cfg.phone || "010-6680-0340")} / ${esc(cfg.email || "aero-main@naver.com")}
+  </div>
+  <div class="no-print" style="margin-top:20px;text-align:center">
+    <button onclick="window.print()" style="padding:10px 22px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">🖨️ 인쇄 / PDF로 저장</button>
+  </div>
+  </body></html>`;
+
+  const w = window.open("", "_blank", "width=840,height=780");
+  if (!w) {
+    showToast("팝업이 차단되었습니다. 브라우저 팝업을 허용해주세요.");
+    return;
+  }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
 }
 
 /* 5. Tracking Lookup */
@@ -491,26 +562,56 @@ function renderFaq() {
   });
 }
 
-/* 7. Inquiries (Backend SQLite on local server + LocalStorage fallback on GitHub Pages / static hosting) */
+/* 7. Inquiries (Backend SQLite on local server + Real Email via FormSubmit + LocalStorage history) */
 const HAS_LOCAL_API =
   location.hostname === "127.0.0.1" ||
   location.hostname === "localhost" ||
   location.hostname.endsWith(".trycloudflare.com");
 
 async function submitInquiry(payload) {
+  const cfg = window.SITE_CONFIG || {};
+  const targetEmail = cfg.email || "aero-main@naver.com";
+  let emailSent = false;
+
+  // 1) Local SQLite backend if running locally
   if (HAS_LOCAL_API) {
     try {
-      const res = await fetch("/api/inquiries", {
+      await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.ok) return await res.json();
     } catch {}
   }
+
+  // 2) Live Email Delivery via FormSubmit AJAX (no paid account needed)
+  if (!HAS_LOCAL_API || location.hostname.endsWith(".trycloudflare.com")) {
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[${cfg.brandKo || "(주)에어로"} 홈페이지 문의] ${payload.company || payload.name} - ${payload.service_type}`,
+          _template: "table",
+          _captcha: "false",
+          담당자명: payload.name,
+          회사명: payload.company || "-",
+          이메일: payload.email,
+          연락처: payload.phone || "-",
+          관심서비스: payload.service_type,
+          월예상물량: payload.monthly_volume,
+          첨부예상견적: payload.quote_summary || "-",
+          문의내용: payload.message,
+        }),
+      });
+      if (res.ok) emailSent = true;
+    } catch {}
+  }
+
+  // 3) Local browser record for instant verification in admin modal
   const key = "aero_inquiries_local";
   const existing = JSON.parse(localStorage.getItem(key) || "[]");
-  const saved = { id: Date.now(), ...payload, created_at: new Date().toLocaleString("ko-KR") };
+  const saved = { id: Date.now(), ...payload, emailSent, created_at: new Date().toLocaleString("ko-KR") };
   existing.unshift(saved);
   localStorage.setItem(key, JSON.stringify(existing));
   return saved;
@@ -581,6 +682,18 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnClearQuote").addEventListener("click", () => {
     $("attachedQuoteBanner").style.display = "none";
     $("attachedQuoteText").textContent = "";
+  });
+
+  $("btnPrintQuotePdf").addEventListener("click", openPrintableQuote);
+
+  $("btnCopyAddress").addEventListener("click", async () => {
+    const addr = (window.SITE_CONFIG && window.SITE_CONFIG.addressMain) || "15418 경기 안산시 단원구 별망로159번길 12";
+    try {
+      await navigator.clipboard.writeText(addr);
+      showToast("안산 물류센터 주소가 복사되었습니다.");
+    } catch {
+      showToast(addr);
+    }
   });
 
   // Tracking

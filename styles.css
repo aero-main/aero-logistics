@@ -1392,6 +1392,90 @@ textarea:focus {
   color: #6ee7b7;
 }
 
+.map-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 190px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  filter: invert(90%) hue-rotate(180deg) contrast(92%);
+}
+
+.map-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* Floating Quick Dock */
+.quick-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 80;
+}
+
+.dock-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(13, 21, 38, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1.1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.16s, border-color 0.16s, background 0.16s;
+}
+
+.dock-btn span {
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.dock-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.dock-btn.dock-call {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  border-color: transparent;
+  color: #fff;
+}
+
+.dock-btn.dock-call span {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 600px) {
+  .quick-dock {
+    right: 12px;
+    bottom: 14px;
+  }
+  .dock-btn {
+    width: 46px;
+    height: 46px;
+  }
+}
+
 .contact-form {
   display: flex;
   flex-direction: column;
