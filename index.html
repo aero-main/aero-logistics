@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(주)에어로 AERO | 3PL · 해외물류 · 글로벌 수출 플랫폼</title>
+  <meta name="description" content="(주)에어로 - 스마트 3PL 풀필먼트, 해외 항공·해상 물류, 아마존 FBA 및 글로벌 수출 통관 원스톱 솔루션" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-emblem">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 16.5C7 19.5 14.5 19.5 20.5 14" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4.5 9.5C8.5 5 15 4.5 20 7.5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 5L11.5 12.2L13.2 16.5L15.2 13.8L18.5 15.2L21 5Z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong><span data-cfg="brandKo">(주)에어로</span> <span style="color:#22d3ee;font-weight:700" data-cfg="brandEn">AERO</span></strong>
+          <small>3PL · OVERSEAS · EXPORT</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#solutions">솔루션</a>
+        <a href="#calculator">실시간 견적</a>
+        <a href="#tracking">화물 조회</a>
+        <a href="#cases">구축 사례</a>
+        <a href="#pricing">요금제</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">문의하기</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#calculator" class="btn btn-ghost btn-sm">예상 견적</a>
+        <a href="#contact" class="btn btn-primary btn-sm">무료 상담 신청</a>
+        <button class="hamburger" id="btnMenuToggle" aria-label="메뉴 열기">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="routeCanvas" class="route-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            CAFE24 · AMAZON FBA · GLOBAL EXPORT READY
+          </div>
+          <h1>
+            국내 <span class="gradient-text">3PL 풀필먼트</span>부터<br />
+            <span class="gradient-text-alt">해외물류 · 수출 통관</span>까지<br />
+            하나의 관제망으로.
+          </h1>
+          <p class="hero-sub">
+            카페24·스마트스토어·쇼피파이 주문을 실시간 수집해 당일 출고하고,
+            인천공항·부산항 직결 네트워크로 미국·일본·동남아·유럽까지
+            수출 서류 작성부터 통관·현지 배송을 원스톱으로 자동화합니다.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary btn-lg">⚡ 30초 예상 견적 계산</a>
+            <a href="#contact" class="btn btn-outline btn-lg">전담 물류 컨설팅 신청 →</a>
+          </div>
+
+          <div class="hero-badges">
+            <span>✓ 카페24 API 실시간 연동</span>
+            <span>✓ 당일 15시 마감 출고</span>
+            <span>✓ 수출신고필증·FTA 자동화</span>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Preview Card -->
+        <div class="hero-visual reveal">
+          <div class="telemetry-card">
+            <div class="tele-header">
+              <div class="tele-dots"><i></i><i></i><i></i></div>
+              <span class="tele-title">GLOBAL WMS · EXPORT CONTROL</span>
+              <span class="tele-status"><span class="pulse-dot sm"></span>LIVE</span>
+            </div>
+
+            <div class="tele-kpis">
+              <div class="tele-kpi">
+                <span>금일 출고 처리</span>
+                <strong>4,826 <small>건</small></strong>
+                <em class="up">+18.4%</em>
+              </div>
+              <div class="tele-kpi">
+                <span>정시 선적·출항률</span>
+                <strong>99.94<small>%</small></strong>
+                <em class="up">SLA 달성</em>
+              </div>
+              <div class="tele-kpi">
+                <span>진행 중 수출 건</span>
+                <strong>64 <small>BL</small></strong>
+                <em class="cyan">18개국</em>
+              </div>
+            </div>
+
+            <div class="tele-routes">
+              <div class="route-row">
+                <div class="route-info">
+                  <span class="route-code">ICN ✈ LAX</span>
+                  <small>Amazon FBA ONT8 · 항공 특송</small>
+                </div>
+                <span class="route-tag tag-green">통관 완료 · D+2</span>
+              </div>
+              <div class="route-row">
+                <div class="route-info">
+                  <span class="route-code">PUS 🚢 SIN</span>
+                  <small>Shopee Hub · 해상 LCL 혼적</small>
+                </div>
+                <span class="route-tag tag-cyan">선적 출항 · D+6</span>
+              </div>
+              <div class="route-row">
+                <div class="route-info">
+                  <span class="route-code">ANS 📦 KR-3PL</span>
+                  <small>안산 3PL 센터 · Cafe24 주문 자동 수집</small>
+                </div>
+                <span class="route-tag tag-indigo">당일 출고 완료</span>
+              </div>
+            </div>
+
+            <div class="tele-footer">
+              <span>연동 채널</span>
+              <div class="channel-chips">
+                <span>Cafe24</span>
+                <span>Naver</span>
+                <span>Amazon FBA</span>
+                <span>Qoo10</span>
+                <span>Shopee</span>
+                <span>Shopify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust / Metrics Strip -->
+      <div class="container">
+        <div class="metrics-strip reveal">
+          <div class="metric-box">
+            <div class="metric-num" data-count="99.94" data-suffix="%" data-decimals="2">0%</div>
+            <div class="metric-label">오배송 제로 정시 출고율</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" data-count="450" data-suffix="+">0+</div>
+            <div class="metric-label">국내·글로벌 브랜드 파트너</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" data-count="18" data-suffix="개국">0개국</div>
+            <div class="metric-label">직항 항공·해상 수출 노선</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" data-count="32" data-suffix="%">0%</div>
+            <div class="metric-label">고객 평균 국제물류비 절감</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="section" id="values">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">WHY AERO LOGISTICS</span>
+          <h2>물류가 브랜드 성장의 병목이 되지 않도록</h2>
+          <p>입고 검수부터 글로벌 수출 통관까지, 데이터 기반 자동화 인프라로 운영 리소스를 80% 이상 줄여드립니다.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar-card reveal">
+            <div class="icon-box cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3>카페24 · 멀티채널 1초 연동</h3>
+            <p>카페24 자사몰을 비롯해 네이버·쿠팡·쇼피파이·아마존 주문을 API로 자동 수집하고 송장번호를 즉시 역전송합니다.</p>
+          </article>
+
+          <article class="glass-card pillar-card reveal">
+            <div class="icon-box indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3>인천공항 · 부산항 직결 허브</h3>
+            <p>보세창고 직연계 및 정기 혼적(Console) 스케줄을 자체 운영하여 소량 LCL부터 대량 FCL·항공 특송까지 업계 최저 운임을 실현합니다.</p>
+          </article>
+
+          <article class="glass-card pillar-card reveal">
+            <div class="icon-box emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>수출 서류 · 통관 리스크 제로</h3>
+            <p>전담 관세팀이 Commercial Invoice, Packing List, HS코드 분류, FTA 원산지증명서 및 수출신고필증 발급을 원스톱 처리합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS (INTERACTIVE TABS) -->
+    <section class="section section-alt" id="solutions">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">CORE SOLUTIONS</span>
+          <h2>3PL · 해외물류 · 수출 통합 솔루션</h2>
+          <p>비즈니스 단계와 판로에 맞는 물류 모듈을 자유롭게 조합해 바로 도입할 수 있습니다.</p>
+        </div>
+
+        <div class="solution-tabs reveal" role="tablist">
+          <button class="sol-tab active" data-sol="3pl">📦 스마트 3PL 풀필먼트</button>
+          <button class="sol-tab" data-sol="overseas">✈️ 해외물류 · 크로스보더</button>
+          <button class="sol-tab" data-sol="export">🚢 글로벌 수출 · 통관 대행</button>
+        </div>
+
+        <div class="solution-stage glass-card reveal" id="solutionStage"></div>
+      </div>
+    </section>
+
+    <!-- REALTIME QUOTE CALCULATOR -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">INSTANT QUOTE ENGINE</span>
+          <h2>실시간 3PL · 해외물류 · 수출 예상 견적 계산기</h2>
+          <p>조건을 선택하면 예상 보관비·작업비·국제운임·통관비용을 즉시 시뮬레이션하고 상담 폼에 바로 연동할 수 있습니다.</p>
+        </div>
+
+        <div class="calc-grid reveal">
+          <div class="glass-card calc-form-card">
+            <div class="calc-service-pills" id="calcServicePills">
+              <button type="button" class="pill-btn active" data-svc="3pl">국내 3PL 풀필먼트</button>
+              <button type="button" class="pill-btn" data-svc="air">해외 항공 특송 (Air)</button>
+              <button type="button" class="pill-btn" data-svc="ocean">해상 수출 (LCL/FCL)</button>
+              <button type="button" class="pill-btn" data-svc="fba">아마존 FBA · 글로벌몰</button>
+            </div>
+
+            <div class="calc-fields">
+              <div class="field-group" id="fieldRegionWrap">
+                <label>도착 국가 / 권역</label>
+                <select id="calcRegion">
+                  <option value="US">미국 · 캐나다 (북미)</option>
+                  <option value="JP">일본 (도쿄·오사카)</option>
+                  <option value="SEA">동남아 (싱가포르·베트남·태국)</option>
+                  <option value="EU">유럽 (독일·영국·프랑스)</option>
+                  <option value="CN">중국 · 홍콩 · 대만</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label id="calcPrimaryLabel">월 출고 건수 (건)</label>
+                <div class="range-row">
+                  <input type="range" id="calcQtyRange" min="100" max="10000" step="100" value="1000" />
+                  <input type="number" id="calcQtyInput" min="1" value="1000" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label id="calcSecondaryLabel">보관 팔레트 수 (PLT) / 화물 중량(kg)</label>
+                <div class="range-row">
+                  <input type="range" id="calcWeightRange" min="1" max="500" step="1" value="15" />
+                  <input type="number" id="calcWeightInput" min="1" value="15" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>추가 옵션 선택</label>
+                <div class="check-chips">
+                  <label class="chip-check"><input type="checkbox" id="optCafe24" checked /> 카페24/WMS API 연동</label>
+                  <label class="chip-check"><input type="checkbox" id="optCustoms" checked /> 수출신고·관세 대행</label>
+                  <label class="chip-check"><input type="checkbox" id="optTemp" /> 항온·냉장 보관</label>
+                  <label class="chip-check"><input type="checkbox" id="optLabel" /> 바코드·FBA 라벨링</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card calc-result-card">
+            <div class="calc-res-top">
+              <span class="res-badge" id="resServiceName">국내 3PL 풀필먼트 예상 견적</span>
+              <div class="res-total" id="resTotalPrice">0원</div>
+              <p class="res-note" id="resLeadTime">예상 리드타임 및 안내</p>
+            </div>
+
+            <div class="res-breakdown" id="resBreakdown"></div>
+
+            <div class="res-actions">
+              <button type="button" class="btn btn-primary btn-block" id="btnApplyQuoteToContact">
+                이 견적 조건으로 맞춤 상담 신청하기 →
+              </button>
+              <small class="res-disclaimer">* 실제 정식 견적은 화물 규격·유류할증료·월 약정 물량에 따라 추가 할인 적용됩니다.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TRACKING -->
+    <section class="section section-alt" id="tracking">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">REAL-TIME VISIBILITY</span>
+          <h2>실시간 화물 · 수출 B/L 트래킹</h2>
+          <p>입고부터 수출 통관, 항공/해상 출항, 현지 배송까지 전 구간의 이동 이력을 실시간으로 투명하게 조회합니다.</p>
+        </div>
+
+        <div class="glass-card tracking-card reveal">
+          <form id="trackingForm" class="tracking-bar">
+            <input type="text" id="trackingInput" placeholder="송장번호 또는 B/L 번호 입력 (예: AF-2026-US3092)" />
+            <button type="submit" class="btn btn-primary">화물 조회</button>
+          </form>
+          <div class="sample-tracks">
+            <span>샘플 번호 체험:</span>
+            <button type="button" class="sample-chip" data-track="AF-2026-US3092">AF-2026-US3092 (미국 FBA 항공)</button>
+            <button type="button" class="sample-chip" data-track="AF-2026-SG7710">AF-2026-SG7710 (싱가포르 해상 수출)</button>
+            <button type="button" class="sample-chip" data-track="AF-2026-KR8841">AF-2026-KR8841 (카페24 국내 3PL)</button>
+          </div>
+          <div id="trackingResult" class="tracking-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / CASE STUDIES & TESTIMONIALS -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">PROVEN TRACK RECORD</span>
+          <h2>고객사 구축 사례 및 파트너 후기</h2>
+          <p>K-뷰티, 패션, 식품, 리빙, 제조 수출 기업들이 (주)에어로와 함께 글로벌 매출을 확장하고 있습니다.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="caseFilterBar">
+          <button class="filter-pill active" data-cat="all">전체 사례</button>
+          <button class="filter-pill" data-cat="3pl">국내 3PL</button>
+          <button class="filter-pill" data-cat="overseas">해외물류 · FBA</button>
+          <button class="filter-pill" data-cat="export">수출 · 통관</button>
+        </div>
+
+        <div class="cases-grid reveal" id="casesGrid"></div>
+
+        <div class="testimonials-grid reveal">
+          <blockquote class="glass-card quote-card">
+            <p>“카페24 자사몰 주문과 미국 아마존 FBA 재고를 한 화면에서 관리하게 되면서 물류 전담 인력 2명분의 업무를 완전히 자동화했습니다.”</p>
+            <footer>
+              <strong>김서연 대표</strong>
+              <span>루나글로우 코스메틱 · 월 15,000건 출고</span>
+            </footer>
+          </blockquote>
+          <blockquote class="glass-card quote-card">
+            <p>“동남아 4개국 수출 때마다 골치 아팠던 인보이스·FTA 원산지증명서 발급을 전담 관세팀이 한 번에 처리해줘서 리드타임이 절반으로 줄었습니다.”</p>
+            <footer>
+              <strong>박준호 물류이사</strong>
+              <span>네이처랩 바이오 · 해외 B2B 수출</span>
+            </footer>
+          </blockquote>
+          <blockquote class="glass-card quote-card">
+            <p>“성수기 프로모션 때 하루 6,000건 이상 주문이 몰렸는데도 오배송 없이 100% 당일 출고되는 걸 보고 바로 연간 계약으로 전환했습니다.”</p>
+            <footer>
+              <strong>이도현 COO</strong>
+              <span>모노크롬 어패럴 · 카페24 D2C 브랜드</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & COMPARISON -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">TRANSPARENT PRICING</span>
+          <h2>투명하고 합리적인 물류 요금제</h2>
+          <p>숨겨진 부대비용 없이 사용한 만큼만 정산합니다. 연간 약정 시 기본 보관·시스템 이용료 20% 할인 혜택이 적용됩니다.</p>
+          <div class="billing-toggle">
+            <span id="lblMonthly" class="active">월간 계약</span>
+            <label class="switch">
+              <input type="checkbox" id="billingToggle" />
+              <span class="slider"></span>
+            </label>
+            <span id="lblYearly">연간 약정 <em class="save-badge">20% OFF</em></span>
+          </div>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <div class="glass-card price-card">
+            <div class="tier-head">
+              <h3>Starter 3PL</h3>
+              <p>성장 중인 카페24 · 스마트스토어 브랜드</p>
+            </div>
+            <div class="tier-price" data-month="350000" data-year="280000">
+              <strong>350,000원</strong><span>/ 월 기본 (출고비 별도)</span>
+            </div>
+            <ul class="tier-list">
+              <li>✓ 상온 보관 5 팔레트 기본 포함</li>
+              <li>✓ 카페24 · 네이버 · 쿠팡 API 자동 연동</li>
+              <li>✓ 출고 작업비 건당 950원~ (택배비 별도)</li>
+              <li>✓ 실시간 WMS 재고·입출고 대시보드</li>
+              <li>✓ 전담 CS 채널 지원</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block" data-plan="Starter 3PL">Starter 상담 신청</a>
+          </div>
+
+          <div class="glass-card price-card featured">
+            <div class="popular-tag">MOST POPULAR · 3PL + 해외물류</div>
+            <div class="tier-head">
+              <h3>Global Growth</h3>
+              <p>국내 3PL과 해외 직구·FBA를 동시에 확장</p>
+            </div>
+            <div class="tier-price" data-month="890000" data-year="712000">
+              <strong>890,000원</strong><span>/ 월 기본</span>
+            </div>
+            <ul class="tier-list">
+              <li>✓ 상온/항온 보관 15 팔레트 기본 포함</li>
+              <li>✓ 국내 전 채널 + Amazon·Qoo10·Shopee 연동</li>
+              <li>✓ 항공 특송 & 해상 LCL 정기 혼적 우대 운임</li>
+              <li>✓ FBA 바코드 라벨링·합포장·커스텀 패키징</li>
+              <li>✓ 수출신고필증·C/I·P/L 서류 대행 포함</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block" data-plan="Global Growth">Global Growth 시작하기</a>
+          </div>
+
+          <div class="glass-card price-card">
+            <div class="tier-head">
+              <h3>Enterprise Export</h3>
+              <p>대량 B2B 수출 · 맞춤형 전용 물류센터</p>
+            </div>
+            <div class="tier-price" data-custom="true">
+              <strong>맞춤 견적</strong><span>/ 전용 화주 계약</span>
+            </div>
+            <ul class="tier-list">
+              <li>✓ 전용 랙·보세구역 및 냉장/냉동 스토리지</li>
+              <li>✓ FCL 컨테이너 전속 선복 확보 및 운임 계약</li>
+              <li>✓ 전담 관세사 배정 · FTA 원산지·해외인증 지원</li>
+              <li>✓ ERP(SAP/더존/자체몰) 커스텀 API 연동</li>
+              <li>✓ 월간 물류비 분석 리포트 및 SLA 보장</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block" data-plan="Enterprise Export">전담 매니저 미팅 요청</a>
+          </div>
+        </div>
+
+        <!-- Feature Comparison Matrix -->
+        <div class="glass-card compare-wrap reveal">
+          <h3 class="compare-title">요금제별 상세 기능 비교표</h3>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>지원 항목</th>
+                  <th>Starter 3PL</th>
+                  <th class="col-hl">Global Growth</th>
+                  <th>Enterprise Export</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>카페24 · 오픈마켓 실시간 주문/송장 연동</td>
+                  <td>기본 제공</td>
+                  <td class="col-hl">기본 제공 + 글로벌몰</td>
+                  <td>ERP 커스텀 API 포함</td>
+                </tr>
+                <tr>
+                  <td>당일 출고 마감 시간</td>
+                  <td>평일 14:00</td>
+                  <td class="col-hl">평일 15:30</td>
+                  <td>맞춤 연장 가능</td>
+                </tr>
+                <tr>
+                  <td>해외 항공 특송 / 아마존 FBA 입고</td>
+                  <td>건별 요청</td>
+                  <td class="col-hl">우대 요율 + 라벨링</td>
+                  <td>전용 선복 + 최우대 요율</td>
+                </tr>
+                <tr>
+                  <td>해상 수출 (LCL / FCL) 및 보세창고 연계</td>
+                  <td>-</td>
+                  <td class="col-hl">정기 LCL 혼적 지원</td>
+                  <td>LCL / FCL 전담 운영</td>
+                </tr>
+                <tr>
+                  <td>수출 통관 · C/I · P/L · FTA 원산지증명</td>
+                  <td>-</td>
+                  <td class="col-hl">기본 서류 대행 포함</td>
+                  <td>전담 관세사 · 인증 컨설팅</td>
+                </tr>
+                <tr>
+                  <td>전담 물류 매니저 & 실시간 관제</td>
+                  <td>CS 채널</td>
+                  <td class="col-hl">전담 매니저 배정</td>
+                  <td>24/7 전용 핫라인 + SLA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+          <p>도입 전 가장 많이 문의하시는 내용을 정리했습니다.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT & LOCATION -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">CONTACT & CONSULTATION</span>
+          <h2>무료 물류 진단 및 맞춤 견적 문의</h2>
+          <p>영업일 기준 2시간 이내에 3PL · 해외물류 · 수출 전담 매니저가 최적의 운임과 프로세스를 회신드립니다.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div class="glass-card info-card">
+              <h3>직통 연락처 및 거점 안내</h3>
+              <ul class="info-list">
+                <li>
+                  <span>📞 대표전화</span>
+                  <strong data-cfg="phone">02-6954-3800</strong>
+                </li>
+                <li>
+                  <span>✉️ 견적·제휴 이메일</span>
+                  <strong data-cfg="email">sales@vortexlogis.co.kr</strong>
+                </li>
+                <li>
+                  <span>🏭 본사 · 안산 3PL 물류센터</span>
+                  <strong data-cfg="addressMain">15418 경기 안산시 단원구 별망로159번길 12</strong>
+                </li>
+                <li>
+                  <span>✈️ 글로벌 수출 · 보세 거점</span>
+                  <strong data-cfg="addressBranch">인천공항 · 평택항 · 부산항 직결 수출/보세 연계 허브</strong>
+                </li>
+                <li>
+                  <span>🕒 운영시간</span>
+                  <strong data-cfg="hours">평일 09:00 ~ 18:00</strong>
+                </li>
+              </ul>
+
+              <div class="center-badge-row">
+                <span>✓ 보세구역 허가 완료</span>
+                <span>✓ 물류배상책임보험 10억 가입</span>
+                <span>✓ CCTV 24시간 패킹 녹화</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-col">
+                <label>담당자 성함 *</label>
+                <input type="text" id="inqName" placeholder="홍길동" required />
+              </div>
+              <div class="form-col">
+                <label>회사 / 브랜드명</label>
+                <input type="text" id="inqCompany" placeholder="(주)브랜드명 또는 스토어명" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-col">
+                <label>이메일 *</label>
+                <input type="email" id="inqEmail" placeholder="name@company.com" required />
+              </div>
+              <div class="form-col">
+                <label>연락처</label>
+                <input type="tel" id="inqPhone" placeholder="010-0000-0000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-col">
+                <label>관심 서비스</label>
+                <select id="inqService">
+                  <option value="국내 3PL 풀필먼트">국내 3PL 풀필먼트 (카페24/오픈마켓)</option>
+                  <option value="해외 항공 특송 / 크로스보더">해외 항공 특송 / 크로스보더</option>
+                  <option value="해상 수출 (LCL/FCL) 및 통관">해상 수출 (LCL/FCL) 및 통관</option>
+                  <option value="아마존 FBA / 큐텐 / 쇼피 입고">아마존 FBA / 큐텐 / 쇼피 입고</option>
+                  <option value="3PL + 해외물류 + 수출 통합">3PL + 해외물류 + 수출 통합</option>
+                </select>
+              </div>
+              <div class="form-col">
+                <label>월 예상 물량 / 규모</label>
+                <select id="inqVolume">
+                  <option value="월 500건 미만 / 소량 수출">월 500건 미만 / 소량 수출</option>
+                  <option value="월 500 ~ 3,000건">월 500 ~ 3,000건</option>
+                  <option value="월 3,000 ~ 10,000건">월 3,000 ~ 10,000건</option>
+                  <option value="월 10,000건 이상 / 컨테이너 수출">월 10,000건 이상 / 컨테이너 수출</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="attachedQuoteBanner" class="attached-quote" style="display:none;">
+              <div>
+                <strong>📎 첨부된 예상 견적 조건</strong>
+                <div id="attachedQuoteText"></div>
+              </div>
+              <button type="button" class="icon-x" id="btnClearQuote">✕</button>
+            </div>
+
+            <div class="form-col">
+              <label>문의 내용 (품목, 희망 국가, 카페24 연동 여부 등) *</label>
+              <textarea id="inqMessage" rows="4" placeholder="취급 품목, 희망 출고/수출 국가, 현재 물류 고민사항을 편하게 적어주세요." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="btnSubmitInquiry">
+              무료 물류 견적 및 상담 신청하기
+            </button>
+            <div id="inquiryFeedback" class="inquiry-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong><span data-cfg="brandKo">(주)에어로</span> · <span data-cfg="brandEn">AERO</span></strong>
+        <p data-cfg="tagline">3PL · 해외물류 · 글로벌 수출 원스톱 물류 플랫폼</p>
+        <small data-cfg="bizNumber">상호: (주)에어로 | 대표: 이원장 | 사업자등록번호: 115-88-02986 | 통신판매업신고: 제2023-경기시흥-2778호</small>
+      </div>
+      <div class="footer-links">
+        <h4>서비스</h4>
+        <a href="#solutions">스마트 3PL 풀필먼트</a>
+        <a href="#solutions">해외물류 · 크로스보더</a>
+        <a href="#solutions">글로벌 수출 · 통관</a>
+      </div>
+      <div class="footer-links">
+        <h4>바로가기</h4>
+        <a href="#calculator">실시간 예상 견적</a>
+        <a href="#tracking">화물 · B/L 조회</a>
+        <a href="#pricing">요금제 비교</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </div>
+      <div class="footer-links">
+        <h4>관리자</h4>
+        <button type="button" class="link-btn" id="btnOpenAdminModal">📥 접수된 문의함 보기</button>
+        <a href="#contact">제휴 및 도입 상담</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 <span data-cfg="brandKo">(주)에어로</span> (<span data-cfg="brandEn">AERO</span>). All rights reserved.</span>
+      <span>Powered for Cafe24 & Global Commerce</span>
+    </div>
+  </footer>
+
+  <!-- ADMIN INQUIRY MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>접수된 상담 · 견적 문의 내역</h3>
+        <button type="button" class="icon-x" id="btnCloseAdminModal">✕</button>
+      </div>
+      <div class="modal-body" id="adminInquiryList">불러오는 중...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
